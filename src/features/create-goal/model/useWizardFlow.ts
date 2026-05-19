@@ -12,6 +12,8 @@ export interface WizardGoalData {
 export interface WizardMilestoneData {
   title: string;
   targetDate: string;
+  completionType: "weekly" | "total";
+  completionTarget: number;
 }
 
 export interface WizardActionData {

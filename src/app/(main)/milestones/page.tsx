@@ -13,7 +13,6 @@ const VARIANTS: PlantVariant[] = ["a", "b"];
 const MilestonesPage = () => {
   const goals = useGoalStore((s) => s.goals);
   const getMilestonesByGoalId = useMilestoneStore((s) => s.getMilestonesByGoalId);
-  const completeMilestone = useMilestoneStore((s) => s.completeMilestone);
   const [filter, setFilter] = useState<string>("all");
 
   const filteredGoals = filter === "all" ? goals : goals.filter((g) => g.id === filter);
@@ -92,7 +91,6 @@ const MilestonesPage = () => {
                         key={milestone.id}
                         milestone={milestone}
                         isCurrent={currentMilestone?.id === milestone.id}
-                        onComplete={() => completeMilestone(milestone.id)}
                       />
                     ))}
                   </div>

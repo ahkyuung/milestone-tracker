@@ -9,13 +9,22 @@ interface WizardStepMilestoneProps {
   onSubmit: (data: WizardMilestoneData) => void;
 }
 
+const COMPLETION_TYPES: { value: WizardMilestoneData["completionType"]; label: string }[] = [
+  { value: "weekly", label: "주에 n회" },
+  { value: "total", label: "총 n회" },
+];
+
 export const WizardStepMilestone = ({ milestoneIndex, initialData, onSubmit }: WizardStepMilestoneProps) => {
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [targetDate, setTargetDate] = useState(initialData?.targetDate ?? "");
+  const [completionType, setCompletionType] = useState<WizardMilestoneData["completionType"]>(
+    initialData?.completionType ?? "weekly"
+  );
+  const [completionTarget, setCompletionTarget] = useState(initialData?.completionTarget ?? 3);
 
   const handleSubmit = () => {
-    if (!title.trim() || !targetDate) return;
-    onSubmit({ title: title.trim(), targetDate });
+    if (!title.trim() || !targetDate || completionTarget < 1) return;
+    onSubmit({ title: title.trim(), targetDate, completionType, completionTarget });
   };
 
   return (
@@ -31,7 +40,7 @@ export const WizardStepMilestone = ({ milestoneIndex, initialData, onSubmit }: W
 
       <input
         type="text"
-        placeholder="예: 3K 9분 페이스로 쉬지 않고 뛰기"
+        placeholder="예: 3K 쉬지 않고 뛰기"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         className="w-full rounded-lg p-3 mb-3 text-sm outline-none"
@@ -46,9 +55,43 @@ export const WizardStepMilestone = ({ milestoneIndex, initialData, onSubmit }: W
         style={{ background: "var(--bg-wash)", color: "var(--text)" }}
       />
 
+      {/* Completion type */}
+      <div className="mb-4">
+        <label className="text-xs mb-1.5 block font-medium" style={{ color: "var(--text-soft)" }}>달성 조건</label>
+        <div className="flex gap-2 mb-3">
+          {COMPLETION_TYPES.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => setCompletionType(opt.value)}
+              className="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-colors"
+              style={{
+                background: completionType === opt.value ? "var(--accent)" : "var(--bg-wash)",
+                color: completionType === opt.value ? "var(--on-accent)" : "var(--text-soft)",
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-sm" style={{ color: "var(--text-soft)" }}>
+            {completionType === "weekly" ? "주" : "총"}
+          </span>
+          <input
+            type="number"
+            min={1}
+            value={completionTarget}
+            onChange={(e) => setCompletionTarget(Math.max(1, parseInt(e.target.value) || 1))}
+            className="w-20 rounded-lg p-2 text-sm text-center outline-none"
+            style={{ background: "var(--bg-wash)", color: "var(--text)" }}
+          />
+          <span className="text-sm" style={{ color: "var(--text-soft)" }}>회 이상 수행 시 달성</span>
+        </div>
+      </div>
+
       <button
         onClick={handleSubmit}
-        disabled={!title.trim() || !targetDate}
+        disabled={!title.trim() || !targetDate || completionTarget < 1}
         className="w-full py-3 rounded-xl font-semibold disabled:opacity-40"
         style={{ background: "var(--accent)", color: "var(--on-accent)" }}
       >

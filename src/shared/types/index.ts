@@ -15,6 +15,8 @@ export interface Milestone {
   order: number;
   isCompleted: boolean;
   completedAt?: string;
+  completionType: "weekly" | "total";
+  completionTarget: number;
 }
 
 export interface Action {

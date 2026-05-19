@@ -42,8 +42,14 @@ export const HomeContent = () => {
 
   const doneCount = todayActions.filter((a) => a.log?.completed).length;
 
+  const checkAutoComplete = useMilestoneStore((s) => s.checkAutoComplete);
+
   const handleToggle = (actionId: string) => {
     toggleLog(actionId, today);
+    const action = actions.find((a) => a.id === actionId);
+    if (action) {
+      checkAutoComplete(action.milestoneId);
+    }
   };
 
   return (

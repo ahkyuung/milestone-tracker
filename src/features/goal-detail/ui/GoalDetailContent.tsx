@@ -23,9 +23,9 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
     const milestoneIds = milestones.map((m) => m.id);
     return s.actions.filter((a) => milestoneIds.includes(a.milestoneId));
   });
-  const completeMilestone = useMilestoneStore((s) => s.completeMilestone);
   const toggleLog = useActionStore((s) => s.toggleLog);
   const getLogByDate = useActionStore((s) => s.getLogByDate);
+  const checkAutoComplete = useMilestoneStore((s) => s.checkAutoComplete);
 
   if (!goal) {
     return (
@@ -50,6 +50,12 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
           g.id === goalId ? { ...g, creatureLevel: g.creatureLevel + 1 } : g
         ),
       }));
+    }
+
+    // Check auto-completion for the action's milestone
+    const action = allActions.find((a) => a.id === actionId);
+    if (action) {
+      checkAutoComplete(action.milestoneId);
     }
   };
 
@@ -95,7 +101,6 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
               key={milestone.id}
               milestone={milestone}
               isCurrent={currentMilestone?.id === milestone.id}
-              onComplete={() => completeMilestone(milestone.id)}
             />
           ))}
         </div>

@@ -1,0 +1,100 @@
+{
+  "goals": [
+    {
+      "id": "goal-1",
+      "title": "5K 마라톤 완주",
+      "targetDate": "2026-08",
+      "createdAt": "2026-04-01T09:00:00.000Z",
+      "creatureType": "default",
+      "creatureLevel": 3
+    },
+    {
+      "id": "goal-2",
+      "title": "매일 30분 독서",
+      "targetDate": "2026-12",
+      "createdAt": "2026-04-15T09:00:00.000Z",
+      "creatureType": "default",
+      "creatureLevel": 1
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-1",
+      "goalId": "goal-1",
+      "title": "3K 쉬지 않고 완주",
+      "targetDate": "2026-06",
+      "order": 1,
+      "isCompleted": true,
+      "completedAt": "2026-05-01T12:00:00.000Z",
+      "completionType": "total",
+      "completionTarget": 10
+    },
+    {
+      "id": "ms-2",
+      "goalId": "goal-1",
+      "title": "5K 30분 이내 완주",
+      "targetDate": "2026-08",
+      "order": 2,
+      "isCompleted": false,
+      "completionType": "weekly",
+      "completionTarget": 3
+    },
+    {
+      "id": "ms-3",
+      "goalId": "goal-2",
+      "title": "2주 연속 매일 독서",
+      "targetDate": "2026-06",
+      "order": 1,
+      "isCompleted": false,
+      "completionType": "weekly",
+      "completionTarget": 5
+    },
+    {
+      "id": "ms-4",
+      "goalId": "goal-2",
+      "title": "한 달 연속 매일 독서",
+      "targetDate": "2026-08",
+      "order": 2,
+      "isCompleted": false,
+      "completionType": "total",
+      "completionTarget": 30
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-1",
+      "milestoneId": "ms-2",
+      "title": "주 3회 러닝",
+      "frequency": 3,
+      "frequencyUnit": "week"
+    },
+    {
+      "id": "act-2",
+      "milestoneId": "ms-3",
+      "title": "매일 30분 독서",
+      "frequency": 1,
+      "frequencyUnit": "day"
+    }
+  ],
+  "logs": [
+    { "id": "log-01", "actionId": "act-1", "date": "2026-05-05", "completed": true },
+    { "id": "log-02", "actionId": "act-1", "date": "2026-05-07", "completed": true },
+    { "id": "log-03", "actionId": "act-1", "date": "2026-05-09", "completed": true },
+    { "id": "log-04", "actionId": "act-1", "date": "2026-05-12", "completed": true },
+    { "id": "log-05", "actionId": "act-1", "date": "2026-05-14", "completed": true },
+    { "id": "log-06", "actionId": "act-1", "date": "2026-05-16", "completed": true },
+    { "id": "log-07", "actionId": "act-2", "date": "2026-05-05", "completed": true },
+    { "id": "log-08", "actionId": "act-2", "date": "2026-05-06", "completed": true },
+    { "id": "log-09", "actionId": "act-2", "date": "2026-05-07", "completed": true },
+    { "id": "log-10", "actionId": "act-2", "date": "2026-05-08", "completed": true },
+    { "id": "log-11", "actionId": "act-2", "date": "2026-05-09", "completed": true },
+    { "id": "log-12", "actionId": "act-2", "date": "2026-05-11", "completed": true },
+    { "id": "log-13", "actionId": "act-2", "date": "2026-05-12", "completed": true },
+    { "id": "log-14", "actionId": "act-2", "date": "2026-05-13", "completed": true },
+    { "id": "log-15", "actionId": "act-2", "date": "2026-05-14", "completed": true },
+    { "id": "log-16", "actionId": "act-2", "date": "2026-05-16", "completed": true },
+    { "id": "log-17", "actionId": "act-2", "date": "2026-05-17", "completed": true },
+    { "id": "log-18", "actionId": "act-2", "date": "2026-05-18", "completed": true },
+    { "id": "log-19", "actionId": "act-2", "date": "2026-05-19", "completed": true }
+  ]
+}
