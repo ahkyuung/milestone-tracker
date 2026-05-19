@@ -10,14 +10,7 @@ import { useActionStore } from "@/entities/action/model/store";
 interface MilestoneState {
   milestones: Milestone[];
   init: () => Promise<void>;
-  addMilestone: (
-    goalId: string,
-    title: string,
-    targetDate: string,
-    order: number,
-    completionType: Milestone["completionType"],
-    completionTarget: number,
-  ) => string;
+  addMilestone: (goalId: string, title: string, targetDate: string, order: number) => string;
   updateMilestone: (id: string, updates: Partial<Pick<Milestone, "title" | "targetDate" | "order">>) => void;
   completeMilestone: (id: string) => void;
   deleteMilestone: (id: string) => void;
@@ -35,7 +28,7 @@ export const useMilestoneStore = create<MilestoneState>()(
       set({ milestones });
     },
 
-    addMilestone: (goalId, title, targetDate, order, completionType, completionTarget) => {
+    addMilestone: (goalId, title, targetDate, order) => {
       const id = generateId();
       const milestone: Milestone = {
         id,
@@ -44,8 +37,6 @@ export const useMilestoneStore = create<MilestoneState>()(
         targetDate,
         order,
         isCompleted: false,
-        completionType,
-        completionTarget,
       };
       set((state) => ({ milestones: [...state.milestones, milestone] }));
       api.milestones.create(milestone);
@@ -92,25 +83,22 @@ export const useMilestoneStore = create<MilestoneState>()(
 
       const { actions, logs } = useActionStore.getState();
       const milestoneActions = actions.filter((a) => a.milestoneId === milestoneId);
-      const actionIds = new Set(milestoneActions.map((a) => a.id));
+      if (milestoneActions.length === 0) return;
 
-      const completedLogs = logs.filter(
-        (l) => actionIds.has(l.actionId) && l.completed
-      );
+      // Milestone completes when ALL its actions meet their individual criteria
+      const allMet = milestoneActions.every((action) => {
+        const actionLogs = logs.filter((l) => l.actionId === action.id && l.completed);
 
-      let achieved = false;
-
-      if (milestone.completionType === "total") {
-        achieved = completedLogs.length >= milestone.completionTarget;
-      } else if (milestone.completionType === "weekly") {
+        if (action.completionType === "total") {
+          return actionLogs.length >= action.completionTarget;
+        }
+        // weekly
         const weekDates = new Set(getWeekDates(new Date()));
-        const weekCompleted = completedLogs.filter(
-          (l) => weekDates.has(l.date)
-        ).length;
-        achieved = weekCompleted >= milestone.completionTarget;
-      }
+        const weekCount = actionLogs.filter((l) => weekDates.has(l.date)).length;
+        return weekCount >= action.completionTarget;
+      });
 
-      if (achieved) {
+      if (allMet) {
         get().completeMilestone(milestoneId);
       }
     },

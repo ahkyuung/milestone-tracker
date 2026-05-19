@@ -42,12 +42,12 @@ export const GoalWizard = () => {
 
     milestoneEntries.forEach((entry, index) => {
       const mData = entry.data as WizardMilestoneData;
-      const milestoneId = addMilestone(goalId, mData.title, mData.targetDate, index, mData.completionType, mData.completionTarget);
+      const milestoneId = addMilestone(goalId, mData.title, mData.targetDate, index);
 
       const matchingAction = actionEntries.find((a) => a.milestoneIndex === entry.milestoneIndex);
       if (matchingAction) {
         const aData = matchingAction.data as WizardActionData;
-        addAction(milestoneId, aData.title, aData.frequency, aData.frequencyUnit);
+        addAction(milestoneId, aData.title, aData.frequency, aData.frequencyUnit, aData.completionType, aData.completionTarget);
       }
     });
 

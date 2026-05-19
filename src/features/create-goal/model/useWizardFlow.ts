@@ -12,14 +12,14 @@ export interface WizardGoalData {
 export interface WizardMilestoneData {
   title: string;
   targetDate: string;
-  completionType: "weekly" | "total";
-  completionTarget: number;
 }
 
 export interface WizardActionData {
   title: string;
   frequency: number;
   frequencyUnit: "week" | "day" | "month";
+  completionType: "weekly" | "total";
+  completionTarget: number;
 }
 
 export interface WizardEntry {

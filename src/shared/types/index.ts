@@ -15,8 +15,6 @@ export interface Milestone {
   order: number;
   isCompleted: boolean;
   completedAt?: string;
-  completionType: "weekly" | "total";
-  completionTarget: number;
 }
 
 export interface Action {
@@ -25,6 +23,8 @@ export interface Action {
   title: string;
   frequency: number;
   frequencyUnit: "week" | "day" | "month";
+  completionType: "weekly" | "total";
+  completionTarget: number;
 }
 
 export interface ActionLog {

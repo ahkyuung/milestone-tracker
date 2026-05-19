@@ -13,22 +13,19 @@ export const MilestoneCard = ({ milestone, isCurrent }: MilestoneCardProps) => {
   const actions = useActionStore((s) => s.getActionsByMilestoneId)(milestone.id);
   const logs = useActionStore((s) => s.logs);
 
-  // Calculate progress
-  const actionIds = new Set(actions.map((a) => a.id));
-  const completedLogs = logs.filter((l) => actionIds.has(l.actionId) && l.completed);
+  // Aggregate progress across all actions
+  const weekDates = new Set(getWeekDates(new Date()));
+  const progressItems = actions.map((action) => {
+    const actionLogs = logs.filter((l) => l.actionId === action.id && l.completed);
+    const current = action.completionType === "weekly"
+      ? actionLogs.filter((l) => weekDates.has(l.date)).length
+      : actionLogs.length;
+    return { action, current, target: action.completionTarget };
+  });
 
-  let current = 0;
-  const target = milestone.completionTarget;
-
-  if (milestone.completionType === "total") {
-    current = completedLogs.length;
-  } else {
-    const weekDates = new Set(getWeekDates(new Date()));
-    current = completedLogs.filter((l) => weekDates.has(l.date)).length;
-  }
-
-  const progressPercent = target > 0 ? Math.min(Math.round((current / target) * 100), 100) : 0;
-  const typeLabel = milestone.completionType === "weekly" ? "이번 주" : "누적";
+  const totalCurrent = progressItems.reduce((sum, p) => sum + Math.min(p.current, p.target), 0);
+  const totalTarget = progressItems.reduce((sum, p) => sum + p.target, 0);
+  const progressPercent = totalTarget > 0 ? Math.min(Math.round((totalCurrent / totalTarget) * 100), 100) : 0;
 
   return (
     <div
@@ -58,15 +55,15 @@ export const MilestoneCard = ({ milestone, isCurrent }: MilestoneCardProps) => {
           <span className="text-xs font-bold px-2.5 py-1 rounded-lg" style={{ background: "var(--accent)", color: "var(--on-accent)" }}>
             달성!
           </span>
-        ) : isCurrent ? (
+        ) : isCurrent && totalTarget > 0 ? (
           <span className="font-[family-name:var(--font-accent)] text-[15px] font-bold" style={{ color: "var(--accent-deep)" }}>
-            {current}/{target}
+            {totalCurrent}/{totalTarget}
           </span>
         ) : null}
       </div>
 
       {/* Progress bar for current milestone */}
-      {isCurrent && !milestone.isCompleted && (
+      {isCurrent && !milestone.isCompleted && totalTarget > 0 && (
         <div className="mt-2.5">
           <div className="h-[3px] rounded-full overflow-hidden" style={{ background: "var(--track)" }}>
             <div
@@ -74,13 +71,26 @@ export const MilestoneCard = ({ milestone, isCurrent }: MilestoneCardProps) => {
               style={{ width: `${progressPercent}%`, background: "var(--accent)" }}
             />
           </div>
-          <div className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
-            {typeLabel} {current}회 / {target}회
-          </div>
         </div>
       )}
 
-      {actions.length > 0 && (
+      {/* Per-action progress */}
+      {isCurrent && !milestone.isCompleted && progressItems.length > 0 && (
+        <div className="mt-2 flex flex-col gap-0.5">
+          {progressItems.map(({ action, current, target }) => {
+            const typeLabel = action.completionType === "weekly" ? "이번 주" : "누적";
+            return (
+              <div key={action.id} className="text-[11px] flex justify-between" style={{ color: "var(--muted)" }}>
+                <span>{action.title}</span>
+                <span>{typeLabel} {current}/{target}회</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Action list for non-current milestones */}
+      {!isCurrent && actions.length > 0 && (
         <div className="mt-2 text-sm" style={{ color: "var(--text-soft)" }}>
           {actions.map((a) => {
             const unitLabel = a.frequencyUnit === "week" ? "주" : a.frequencyUnit === "day" ? "일" : "월";

@@ -21,16 +21,16 @@ const formatEntryContent = (entry: WizardEntry): { title: string; subtitle: stri
     }
     case "milestone": {
       const data = entry.data as WizardMilestoneData;
-      const typeLabel = data.completionType === "weekly" ? "주" : "총";
-      return {
-        title: data.title,
-        subtitle: `기한: ${data.targetDate} · ${typeLabel} ${data.completionTarget}회 달성`,
-      };
+      return { title: data.title, subtitle: `기한: ${data.targetDate}` };
     }
     case "action": {
       const data = entry.data as WizardActionData;
       const unitLabel = data.frequencyUnit === "week" ? "주" : data.frequencyUnit === "day" ? "일" : "월";
-      return { title: data.title, subtitle: `${unitLabel} ${data.frequency}회` };
+      const typeLabel = data.completionType === "weekly" ? "주" : "총";
+      return {
+        title: data.title,
+        subtitle: `${unitLabel} ${data.frequency}회 · ${typeLabel} ${data.completionTarget}회 달성`,
+      };
     }
     default:
       return { title: "", subtitle: "" };

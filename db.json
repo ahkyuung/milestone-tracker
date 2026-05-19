@@ -25,9 +25,7 @@
       "targetDate": "2026-06",
       "order": 1,
       "isCompleted": true,
-      "completedAt": "2026-05-01T12:00:00.000Z",
-      "completionType": "total",
-      "completionTarget": 10
+      "completedAt": "2026-05-01T12:00:00.000Z"
     },
     {
       "id": "ms-2",
@@ -35,9 +33,7 @@
       "title": "5K 30분 이내 완주",
       "targetDate": "2026-08",
       "order": 2,
-      "isCompleted": false,
-      "completionType": "weekly",
-      "completionTarget": 3
+      "isCompleted": false
     },
     {
       "id": "ms-3",
@@ -45,9 +41,7 @@
       "title": "2주 연속 매일 독서",
       "targetDate": "2026-06",
       "order": 1,
-      "isCompleted": false,
-      "completionType": "weekly",
-      "completionTarget": 5
+      "isCompleted": false
     },
     {
       "id": "ms-4",
@@ -55,9 +49,7 @@
       "title": "한 달 연속 매일 독서",
       "targetDate": "2026-08",
       "order": 2,
-      "isCompleted": false,
-      "completionType": "total",
-      "completionTarget": 30
+      "isCompleted": false
     }
   ],
   "actions": [
@@ -66,14 +58,18 @@
       "milestoneId": "ms-2",
       "title": "주 3회 러닝",
       "frequency": 3,
-      "frequencyUnit": "week"
+      "frequencyUnit": "week",
+      "completionType": "weekly",
+      "completionTarget": 3
     },
     {
       "id": "act-2",
       "milestoneId": "ms-3",
       "title": "매일 30분 독서",
       "frequency": 1,
-      "frequencyUnit": "day"
+      "frequencyUnit": "day",
+      "completionType": "weekly",
+      "completionTarget": 5
     }
   ],
   "logs": [

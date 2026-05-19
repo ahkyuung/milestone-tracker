@@ -14,16 +14,25 @@ const UNIT_OPTIONS: { value: WizardActionData["frequencyUnit"]; label: string }[
   { value: "month", label: "월" },
 ];
 
+const COMPLETION_TYPES: { value: WizardActionData["completionType"]; label: string }[] = [
+  { value: "weekly", label: "주에 n회" },
+  { value: "total", label: "총 n회" },
+];
+
 export const WizardStepAction = ({ initialData, onSubmit }: WizardStepActionProps) => {
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [frequency, setFrequency] = useState(initialData?.frequency ?? 3);
   const [frequencyUnit, setFrequencyUnit] = useState<WizardActionData["frequencyUnit"]>(
     initialData?.frequencyUnit ?? "week"
   );
+  const [completionType, setCompletionType] = useState<WizardActionData["completionType"]>(
+    initialData?.completionType ?? "weekly"
+  );
+  const [completionTarget, setCompletionTarget] = useState(initialData?.completionTarget ?? 3);
 
   const handleSubmit = () => {
-    if (!title.trim() || frequency < 1) return;
-    onSubmit({ title: title.trim(), frequency, frequencyUnit });
+    if (!title.trim() || frequency < 1 || completionTarget < 1) return;
+    onSubmit({ title: title.trim(), frequency, frequencyUnit, completionType, completionTarget });
   };
 
   return (
@@ -76,9 +85,43 @@ export const WizardStepAction = ({ initialData, onSubmit }: WizardStepActionProp
         </div>
       </div>
 
+      {/* Completion condition */}
+      <div className="mb-4">
+        <label className="text-xs mb-1.5 block font-medium" style={{ color: "var(--text-soft)" }}>달성 조건</label>
+        <div className="flex gap-2 mb-3">
+          {COMPLETION_TYPES.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => setCompletionType(opt.value)}
+              className="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-colors"
+              style={{
+                background: completionType === opt.value ? "var(--accent)" : "var(--bg-wash)",
+                color: completionType === opt.value ? "var(--on-accent)" : "var(--text-soft)",
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-sm" style={{ color: "var(--text-soft)" }}>
+            {completionType === "weekly" ? "주" : "총"}
+          </span>
+          <input
+            type="number"
+            min={1}
+            value={completionTarget}
+            onChange={(e) => setCompletionTarget(Math.max(1, parseInt(e.target.value) || 1))}
+            className="w-20 rounded-lg p-2 text-sm text-center outline-none"
+            style={{ background: "var(--bg-wash)", color: "var(--text)" }}
+          />
+          <span className="text-sm" style={{ color: "var(--text-soft)" }}>회 이상 수행 시 달성</span>
+        </div>
+      </div>
+
       <button
         onClick={handleSubmit}
-        disabled={!title.trim() || frequency < 1}
+        disabled={!title.trim() || frequency < 1 || completionTarget < 1}
         className="w-full py-3 rounded-xl font-semibold disabled:opacity-40"
         style={{ background: "var(--accent)", color: "var(--on-accent)" }}
       >

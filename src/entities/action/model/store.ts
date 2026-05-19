@@ -9,7 +9,7 @@ interface ActionState {
   actions: Action[];
   logs: ActionLog[];
   init: () => Promise<void>;
-  addAction: (milestoneId: string, title: string, frequency: number, frequencyUnit: Action["frequencyUnit"]) => string;
+  addAction: (milestoneId: string, title: string, frequency: number, frequencyUnit: Action["frequencyUnit"], completionType: Action["completionType"], completionTarget: number) => string;
   updateAction: (id: string, updates: Partial<Pick<Action, "title" | "frequency" | "frequencyUnit">>) => void;
   deleteAction: (id: string) => void;
   getActionsByMilestoneId: (milestoneId: string) => Action[];
@@ -33,9 +33,9 @@ export const useActionStore = create<ActionState>()(
       set({ actions, logs });
     },
 
-    addAction: (milestoneId, title, frequency, frequencyUnit) => {
+    addAction: (milestoneId, title, frequency, frequencyUnit, completionType, completionTarget) => {
       const id = generateId();
-      const action: Action = { id, milestoneId, title, frequency, frequencyUnit };
+      const action: Action = { id, milestoneId, title, frequency, frequencyUnit, completionType, completionTarget };
       set((state) => ({ actions: [...state.actions, action] }));
       api.actions.create(action);
       return id;
