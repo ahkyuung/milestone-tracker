@@ -9,6 +9,7 @@ import { DailyActionList } from "@/features/check-action/ui/DailyActionList";
 import { CreatureDisplay } from "@/entities/creature/ui/CreatureDisplay";
 import { formatMonth } from "@/shared/lib/date";
 import { CalendarView } from "@/features/view-calendar/ui/CalendarView";
+import { ShareButton } from "@/features/share-progress/ui/ShareButton";
 
 interface GoalDetailContentProps {
   goalId: string;
@@ -61,6 +62,7 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
           <p className="text-xs text-gray-500">{formatMonth(goal.targetDate)} 목표</p>
         </div>
         <Link href={`/goals/${goalId}/edit`} className="text-xs px-3 py-1 border border-gray-200 rounded-lg text-gray-500">수정</Link>
+        <ShareButton goal={goal} milestones={milestones} />
       </div>
 
       <div className="mb-6">
