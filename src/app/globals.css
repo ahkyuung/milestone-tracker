@@ -58,3 +58,105 @@ body {
   color: var(--text);
   font-family: var(--font-body), sans-serif;
 }
+
+/* react-calendar Plant theme overrides */
+.react-calendar {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: var(--font-body), sans-serif !important;
+}
+
+.react-calendar__navigation {
+  margin-bottom: 8px !important;
+}
+
+.react-calendar__navigation button {
+  color: var(--text) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  min-width: 36px !important;
+}
+
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background: var(--bg-wash) !important;
+  border-radius: 10px !important;
+}
+
+.react-calendar__navigation button[disabled] {
+  color: var(--muted) !important;
+}
+
+.react-calendar__month-view__weekdays {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--muted) !important;
+  text-transform: none !important;
+}
+
+.react-calendar__month-view__weekdays abbr {
+  text-decoration: none !important;
+}
+
+.react-calendar__tile {
+  padding: 8px 4px !important;
+  background: transparent !important;
+  color: var(--text-soft) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 12px !important;
+  line-height: 1.2 !important;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background: var(--bg-wash) !important;
+}
+
+.react-calendar__tile--now {
+  background: transparent !important;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.react-calendar__tile--active,
+.react-calendar__tile.calendar-selected {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.react-calendar__tile.calendar-completed {
+  background: var(--accent-soft) !important;
+  color: var(--accent-deep) !important;
+  font-weight: 600 !important;
+}
+
+.react-calendar__tile.calendar-today {
+  box-shadow: inset 0 0 0 2px var(--text);
+  font-weight: 700 !important;
+  color: var(--text) !important;
+}
+
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: var(--muted) !important;
+  opacity: 0.4 !important;
+}
+
+.react-calendar__tile--active.calendar-completed {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+/* Hide scrollbar for filter chips */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
