@@ -24,12 +24,12 @@ export const DailyActionList = ({ goalId, onActionToggle }: DailyActionListProps
   };
 
   if (!currentMilestone || actions.length === 0) {
-    return <p className="text-sm text-gray-400">현재 진행 중인 행동이 없습니다</p>;
+    return <p className="text-sm" style={{ color: "var(--muted)" }}>현재 진행 중인 행동이 없습니다</p>;
   }
 
   return (
     <div>
-      <h3 className="font-bold text-sm mb-2">오늘의 행동</h3>
+      <h3 className="font-bold text-sm mb-2 px-1.5" style={{ color: "var(--text)" }}>오늘의 행동</h3>
       <div className="space-y-2">
         {actions.map((action) => (
           <ActionCheckItem

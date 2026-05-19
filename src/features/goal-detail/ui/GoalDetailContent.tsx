@@ -6,10 +6,11 @@ import { useMilestoneStore } from "@/entities/milestone/model/store";
 import { useActionStore } from "@/entities/action/model/store";
 import { MilestoneCard } from "@/entities/milestone/ui/MilestoneCard";
 import { DailyActionList } from "@/features/check-action/ui/DailyActionList";
-import { CreatureDisplay } from "@/entities/creature/ui/CreatureDisplay";
+import { PlantCreature } from "@/entities/creature/ui/plant/PlantCreature";
 import { formatMonth } from "@/shared/lib/date";
 import { CalendarView } from "@/features/view-calendar/ui/CalendarView";
 import { ShareButton } from "@/features/share-progress/ui/ShareButton";
+import { ThemeCard } from "@/shared/ui/ThemeCard";
 
 interface GoalDetailContentProps {
   goalId: string;
@@ -29,8 +30,8 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
   if (!goal) {
     return (
       <main className="flex-1 p-4 text-center py-20">
-        <p className="text-gray-400">목표를 찾을 수 없습니다</p>
-        <Link href="/" className="text-indigo-500 font-medium mt-2 inline-block">홈으로 돌아가기</Link>
+        <p style={{ color: "var(--muted)" }}>목표를 찾을 수 없습니다</p>
+        <Link href="/" className="font-medium mt-2 inline-block" style={{ color: "var(--accent)" }}>홈으로 돌아가기</Link>
       </main>
     );
   }
@@ -43,7 +44,6 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
 
     toggleLog(actionId, date);
 
-    // If new completion, level up creature
     if (!wasCompleted) {
       useGoalStore.setState((state) => ({
         goals: state.goals.map((g) =>
@@ -54,29 +54,41 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
   };
 
   return (
-    <main className="flex-1 p-4">
-      <div className="flex items-center gap-2 mb-6">
-        <Link href="/" className="text-gray-400 hover:text-gray-600">←</Link>
+    <main className="flex-1 px-[18px] pt-[18px]">
+      <div className="flex items-center gap-2 mb-6 px-1.5">
+        <Link href="/" style={{ color: "var(--muted)" }}>←</Link>
         <div className="flex-1">
-          <h1 className="text-xl font-bold">🎯 {goal.title}</h1>
-          <p className="text-xs text-gray-500">{formatMonth(goal.targetDate)} 목표</p>
+          <h1 className="text-xl font-bold" style={{ color: "var(--text)" }}>{goal.title}</h1>
+          <p className="text-xs" style={{ color: "var(--text-soft)" }}>{formatMonth(goal.targetDate)} 목표</p>
         </div>
-        <Link href={`/goals/${goalId}/edit`} className="text-xs px-3 py-1 border border-gray-200 rounded-lg text-gray-500">수정</Link>
+        <Link
+          href={`/goals/${goalId}/edit`}
+          className="text-xs px-3 py-1 rounded-lg"
+          style={{ color: "var(--text-soft)", border: "1px solid var(--track)" }}
+        >
+          수정
+        </Link>
         <ShareButton goal={goal} milestones={milestones} />
       </div>
 
-      <div className="mb-6">
-        <CreatureDisplay level={goal.creatureLevel} />
-      </div>
+      {/* Creature display */}
+      <ThemeCard className="p-6 mb-6">
+        <div className="flex justify-center">
+          <PlantCreature stage={Math.min(goal.creatureLevel, 4)} size={200} />
+        </div>
+        <p className="text-center text-sm mt-2 font-[family-name:var(--font-accent)]" style={{ color: "var(--muted)" }}>
+          stage {Math.min(goal.creatureLevel, 4)}
+        </p>
+      </ThemeCard>
 
-      {/* 오늘의 행동 */}
+      {/* Today's actions */}
       <div className="mb-6">
         <DailyActionList goalId={goalId} onActionToggle={handleActionToggle} />
       </div>
 
-      {/* 마일스톤 목록 */}
+      {/* Milestones */}
       <div>
-        <h3 className="font-bold text-sm mb-2">마일스톤</h3>
+        <h3 className="font-bold text-sm mb-2 px-1.5" style={{ color: "var(--text)" }}>마일스톤</h3>
         <div className="space-y-2">
           {milestones.map((milestone) => (
             <MilestoneCard
@@ -89,8 +101,8 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
         </div>
       </div>
 
-      {/* 캘린더 */}
-      <div className="mt-6">
+      {/* Calendar */}
+      <div className="mt-6 mb-6">
         <CalendarView actions={allActions} />
       </div>
     </main>

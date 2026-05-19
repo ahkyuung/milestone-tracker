@@ -4,36 +4,56 @@ import Link from "next/link";
 import type { Goal } from "@/shared/types";
 import { useMilestoneStore } from "@/entities/milestone/model/store";
 import { formatMonth } from "@/shared/lib/date";
+import { ThemeCard } from "@/shared/ui/ThemeCard";
+import { PlantCreature } from "@/entities/creature/ui/plant/PlantCreature";
+import type { PlantVariant } from "@/entities/creature/ui/plant/variants";
 
 interface GoalCardProps {
   goal: Goal;
+  variant?: PlantVariant;
 }
 
-export const GoalCard = ({ goal }: GoalCardProps) => {
+export const GoalCard = ({ goal, variant = "a" }: GoalCardProps) => {
   const milestones = useMilestoneStore((s) => s.getMilestonesByGoalId)(goal.id);
   const completedCount = milestones.filter((m) => m.isCompleted).length;
   const totalCount = milestones.length;
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
-  const currentMilestone = milestones.find((m) => !m.isCompleted);
 
   return (
     <Link href={`/goals/${goal.id}`} className="block">
-      <div className="bg-white rounded-2xl p-4 border border-gray-200 hover:border-indigo-300 transition-colors">
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="font-bold text-lg">🎯 {goal.title}</h3>
-          <span className="text-xs text-gray-500">{formatMonth(goal.targetDate)}</span>
+      <ThemeCard className="p-3.5 flex gap-3 items-start">
+        <div
+          className="w-[90px] h-[90px] rounded-[14px] flex items-end justify-center shrink-0 overflow-hidden"
+          style={{
+            background: "linear-gradient(180deg, var(--surface-soft) 0%, var(--bg-wash) 100%)",
+            border: "0.5px solid color-mix(in srgb, var(--ink) 12%, transparent)",
+          }}
+        >
+          <PlantCreature stage={Math.min(goal.creatureLevel, 4)} size={94} variant={variant} />
         </div>
-        {currentMilestone && (
-          <p className="text-sm text-gray-600 mb-3">현재: 🏅 {currentMilestone.title}</p>
-        )}
-        <div className="flex items-center gap-3">
-          <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-            <div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${progressPercent}%` }} />
+        <div className="flex-1 min-w-0">
+          <div className="flex justify-between items-baseline">
+            <h3 className="text-[17px] font-bold tracking-tight" style={{ color: "var(--text)" }}>
+              {goal.title}
+            </h3>
+            <span className="font-[family-name:var(--font-accent)] text-[17px] font-bold" style={{ color: "var(--accent-deep)" }}>
+              stage {Math.min(goal.creatureLevel, 4)}
+            </span>
           </div>
-          <span className="text-xs font-medium text-gray-500">{completedCount}/{totalCount}</span>
+          <div className="font-[family-name:var(--font-accent)] text-[14px]" style={{ color: "var(--muted)" }}>
+            {formatMonth(goal.targetDate)}
+          </div>
+          <div className="mt-2.5 h-[3px] rounded-full overflow-hidden" style={{ background: "var(--track)" }}>
+            <div
+              className="h-full rounded-full transition-all"
+              style={{ width: `${progressPercent}%`, background: "var(--accent)" }}
+            />
+          </div>
+          <div className="flex gap-2 mt-2 text-[11px] items-center" style={{ color: "var(--muted)" }}>
+            <span>마일스톤 <strong style={{ color: "var(--text)" }}>{completedCount}/{totalCount}</strong></span>
+          </div>
         </div>
-        <div className="mt-3 text-xs text-gray-400">🌱 Lv.{goal.creatureLevel}</div>
-      </div>
+      </ThemeCard>
     </Link>
   );
 };

@@ -23,13 +23,13 @@ export const CalendarView = ({ actions }: CalendarViewProps) => {
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-bold text-sm">캘린더</h3>
+        <h3 className="font-bold text-sm" style={{ color: "var(--text)" }}>캘린더</h3>
         <SegmentedControl options={CALENDAR_OPTIONS} selected={mode} onChange={setMode} />
       </div>
       <div className="flex items-center justify-between mb-3">
-        <button onClick={goToPrev} className="text-gray-400 hover:text-gray-600 px-2">‹</button>
-        <span className="text-sm font-medium">{monthLabel}</span>
-        <button onClick={goToNext} className="text-gray-400 hover:text-gray-600 px-2">›</button>
+        <button onClick={goToPrev} className="px-2" style={{ color: "var(--muted)" }}>‹</button>
+        <span className="text-sm font-medium" style={{ color: "var(--text)" }}>{monthLabel}</span>
+        <button onClick={goToNext} className="px-2" style={{ color: "var(--muted)" }}>›</button>
       </div>
       {mode === "month" ? (
         <MonthView dates={dates} completedDates={completedDates} firstDayOffset={firstDayOfMonth} />

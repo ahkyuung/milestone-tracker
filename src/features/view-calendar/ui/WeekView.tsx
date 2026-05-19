@@ -20,12 +20,17 @@ export const WeekView = ({ dates, completedDates }: WeekViewProps) => {
         const isToday = date === today;
         return (
           <div key={date} className="flex-1 text-center">
-            <div className="text-xs text-gray-400 mb-1">{DAY_LABELS[i]}</div>
-            <div className={`aspect-square flex items-center justify-center rounded-xl text-sm ${
-              isCompleted ? "bg-indigo-500 text-white"
-                : isToday ? "border-2 border-indigo-300 font-bold"
-                : "text-gray-600"
-            }`}>{day}</div>
+            <div className="text-xs mb-1" style={{ color: "var(--muted)" }}>{DAY_LABELS[i]}</div>
+            <div
+              className="aspect-square flex items-center justify-center rounded-xl text-sm font-semibold"
+              style={{
+                background: isCompleted ? "var(--accent)" : "transparent",
+                color: isCompleted ? "var(--on-accent)" : isToday ? "var(--text)" : "var(--muted)",
+                border: isToday ? "2px solid var(--text)" : "none",
+              }}
+            >
+              {day}
+            </div>
           </div>
         );
       })}
