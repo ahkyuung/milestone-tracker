@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# superpowers
+.superpowers/
+
 # PWA
 public/sw.js
 public/workbox-*.js
