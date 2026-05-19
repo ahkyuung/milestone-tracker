@@ -7,6 +7,7 @@ import { useActionStore } from "@/entities/action/model/store";
 import { MilestoneCard } from "@/entities/milestone/ui/MilestoneCard";
 import { DailyActionList } from "@/features/check-action/ui/DailyActionList";
 import { formatMonth } from "@/shared/lib/date";
+import { CalendarView } from "@/features/view-calendar/ui/CalendarView";
 
 interface GoalDetailContentProps {
   goalId: string;
@@ -15,6 +16,10 @@ interface GoalDetailContentProps {
 export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
   const goal = useGoalStore((s) => s.getGoalById)(goalId);
   const milestones = useMilestoneStore((s) => s.getMilestonesByGoalId)(goalId);
+  const allActions = useActionStore((s) => {
+    const milestoneIds = milestones.map((m) => m.id);
+    return s.actions.filter((a) => milestoneIds.includes(a.milestoneId));
+  });
   const completeMilestone = useMilestoneStore((s) => s.completeMilestone);
   const toggleLog = useActionStore((s) => s.toggleLog);
   const getLogByDate = useActionStore((s) => s.getLogByDate);
@@ -81,6 +86,11 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
             />
           ))}
         </div>
+      </div>
+
+      {/* 캘린더 */}
+      <div className="mt-6">
+        <CalendarView actions={allActions} />
       </div>
     </main>
   );
