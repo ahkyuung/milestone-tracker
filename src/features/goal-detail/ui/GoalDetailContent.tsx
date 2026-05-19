@@ -6,6 +6,7 @@ import { useMilestoneStore } from "@/entities/milestone/model/store";
 import { useActionStore } from "@/entities/action/model/store";
 import { MilestoneCard } from "@/entities/milestone/ui/MilestoneCard";
 import { DailyActionList } from "@/features/check-action/ui/DailyActionList";
+import { CreatureDisplay } from "@/entities/creature/ui/CreatureDisplay";
 import { formatMonth } from "@/shared/lib/date";
 import { CalendarView } from "@/features/view-calendar/ui/CalendarView";
 
@@ -62,10 +63,8 @@ export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
         <Link href={`/goals/${goalId}/edit`} className="text-xs px-3 py-1 border border-gray-200 rounded-lg text-gray-500">수정</Link>
       </div>
 
-      {/* 생물 상태 placeholder */}
-      <div className="bg-gray-50 rounded-2xl p-4 mb-6 text-center">
-        <div className="text-4xl mb-2">🌱</div>
-        <p className="text-sm text-gray-500">Lv.{goal.creatureLevel}</p>
+      <div className="mb-6">
+        <CreatureDisplay level={goal.creatureLevel} />
       </div>
 
       {/* 오늘의 행동 */}
