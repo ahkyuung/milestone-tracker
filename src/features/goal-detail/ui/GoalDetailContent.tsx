@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useShallow } from "zustand/react/shallow";
 import { useGoalStore } from "@/entities/goal/model/store";
 import { useMilestoneStore } from "@/entities/milestone/model/store";
 import { useActionStore } from "@/entities/action/model/store";
@@ -19,10 +20,12 @@ interface GoalDetailContentProps {
 export const GoalDetailContent = ({ goalId }: GoalDetailContentProps) => {
   const goal = useGoalStore((s) => s.getGoalById)(goalId);
   const milestones = useMilestoneStore((s) => s.getMilestonesByGoalId)(goalId);
-  const allActions = useActionStore((s) => {
-    const milestoneIds = milestones.map((m) => m.id);
-    return s.actions.filter((a) => milestoneIds.includes(a.milestoneId));
-  });
+  const allActions = useActionStore(
+    useShallow((s) => {
+      const milestoneIds = milestones.map((m) => m.id);
+      return s.actions.filter((a) => milestoneIds.includes(a.milestoneId));
+    })
+  );
   const toggleLog = useActionStore((s) => s.toggleLog);
   const getLogByDate = useActionStore((s) => s.getLogByDate);
   const checkAutoComplete = useMilestoneStore((s) => s.checkAutoComplete);
