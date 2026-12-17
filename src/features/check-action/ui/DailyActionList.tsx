@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useActionStore } from "@/entities/action/model/store";
 import { ActionCheckItem } from "@/entities/action/ui/ActionCheckItem";
 import { useMilestoneStore } from "@/entities/milestone/model/store";
@@ -15,8 +16,8 @@ export const DailyActionList = ({ goalId, onActionToggle }: DailyActionListProps
 
   const milestones = useMilestoneStore((s) => s.getMilestonesByGoalId)(goalId);
   const currentMilestone = milestones.find((m) => !m.isCompleted);
-  const actions = useActionStore((s) =>
-    currentMilestone ? s.getActionsByMilestoneId(currentMilestone.id) : []
+  const actions = useActionStore(
+    useShallow((s) => (currentMilestone ? s.getActionsByMilestoneId(currentMilestone.id) : []))
   );
 
   const handleMemoToggle = (actionId: string) => {
